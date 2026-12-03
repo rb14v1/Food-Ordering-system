@@ -30,6 +30,10 @@ async def connect_to_mongo() -> None:
         )
     mongo_manager.db = mongo_manager.client[settings.mongodb_db_name]
     await ensure_indexes(mongo_manager.db)
+    if settings.mongodb_backend == "mongomock":
+        from app.database.seed import seed_demo_data
+
+        await seed_demo_data(mongo_manager.db)
 
 
 async def close_mongo_connection() -> None:
