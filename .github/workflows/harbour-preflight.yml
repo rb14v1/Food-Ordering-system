@@ -32,7 +32,7 @@ jobs:
             context: "backend"
             port: 8080
             health: "/healthz"
-            env: "DEBUG=False"
+            env: "JWT_SECRET_KEY=harbour-preflight-6wizimnzzq5oufgcoqops DEBUG=False MONGODB_URI=mongodb://db:27017/app"
             db: "mongo"
             kind: "service"
           - name: "frontend"
