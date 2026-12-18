@@ -12,6 +12,9 @@ COPY app ./app
 
 RUN mkdir -p /app/uploads
 
-EXPOSE 8000
+EXPOSE 8080
 
+RUN useradd --system --uid 10001 --no-create-home app
+RUN chown -R app:app /app
+USER app
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
